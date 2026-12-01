@@ -1,0 +1,27 @@
+{
+  "version": "0.1.0",
+  "description": "Command-line interface for Peal, the social media scheduling platform",
+  "homepage": "https://docs.peal.social/developers/cli",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/peal-social/peal/releases/download/peal-cli-v0.1.0/peal-windows-x64.exe#/peal.exe",
+      "hash": "aa90c4b68430c5f630f52094188445c73f7ea4d0382c3707faece191cf5284ae"
+    }
+  },
+  "bin": "peal.exe",
+  "checkver": {
+    "github": "https://github.com/peal-social/peal",
+    "regex": "/releases/tag/peal-cli-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/peal-social/peal/releases/download/peal-cli-v$version/peal-windows-x64.exe#/peal.exe",
+        "hash": {
+          "url": "https://github.com/peal-social/peal/releases/download/peal-cli-v$version/SHA256SUMS"
+        }
+      }
+    }
+  }
+}

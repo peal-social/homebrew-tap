@@ -1,0 +1,94 @@
+name: Test
+
+# The formula on macOS and Linux (style, strict audit, install, its test),
+# the Scoop manifest on Windows (install, run), and the update script
+# against a fixture release. update.yml calls it with the files it just
+# wrote, before committing them.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+    inputs:
+      artifact:
+        description: The files update.yml wrote (Formula/ and bucket/), tested in place of the checkout's.
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  script:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck --shell=sh scripts/update.sh scripts/update-test.sh
+      - run: sh scripts/update-test.sh
+
+  formula:
+    name: formula (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: inputs.artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.artifact }}
+          path: .
+      - name: Put Homebrew on the PATH (Linux)
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+      # The tap, from this checkout, under its own name. Installing by the
+      # fully qualified name trusts the formula, as a user's does.
+      - run: |
+          tap="$(brew --repository)/Library/Taps/peal-social/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          cp -R "$GITHUB_WORKSPACE" "$tap"
+          brew install peal-social/tap/peal
+          brew test peal-social/tap/peal
+          brew audit --strict --online --formula peal-social/tap/peal
+          brew style "$tap/Formula/peal.rb"
+          peal --version
+          test -f "$(brew --prefix)/share/zsh/site-functions/_peal"
+
+  scoop:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: inputs.artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.artifact }}
+          path: .
+      # Scoop's installer, run as its own guide says; it refuses an
+      # administrator unless told, and the runner is one.
+      - shell: pwsh
+        run: |
+          Invoke-RestMethod -Uri https://get.scoop.sh -OutFile "$env:RUNNER_TEMP\install-scoop.ps1"
+          & "$env:RUNNER_TEMP\install-scoop.ps1" -RunAsAdmin
+          "$env:USERPROFILE\scoop\shims" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+      - shell: pwsh
+        run: |
+          scoop install .\bucket\peal.json
+          $printed = peal --version
+          $expected = "peal v" + (Get-Content bucket\peal.json | ConvertFrom-Json).version
+          if ($printed -ne $expected) { throw "peal --version printed '$printed', not '$expected'" }
