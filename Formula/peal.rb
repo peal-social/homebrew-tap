@@ -4,7 +4,7 @@
 class Peal < Formula
   desc "Command-line interface for Peal, the social media scheduling platform"
   homepage "https://docs.peal.social/developers/cli"
-  version "0.1.0"
+  version "0.1.1"
   license "Apache-2.0"
 
   livecheck do
@@ -15,23 +15,23 @@ class Peal < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/peal-social/peal/releases/download/peal-cli-v0.1.0/peal-darwin-arm64"
-      sha256 "d23a5644bf764865d5de21a37909bdbbf497bcd5af7ec392fb8ab9c24fb800fa"
+      url "https://github.com/peal-social/peal/releases/download/peal-cli-v0.1.1/peal-darwin-arm64"
+      sha256 "ac74a53c117ac87429e0e0bc3d105eeb67a9a5ed0ab7ed43c5b37e9a5d3eebdc"
     end
     on_intel do
-      url "https://github.com/peal-social/peal/releases/download/peal-cli-v0.1.0/peal-darwin-x64"
-      sha256 "9297c2e057561d832e561da6a188497f304091fb03bc6d3b447b08c58386d783"
+      url "https://github.com/peal-social/peal/releases/download/peal-cli-v0.1.1/peal-darwin-x64"
+      sha256 "cc13584e7dbdee2a2e97cb78e50a44bbcfe374af80df2dcf00dc3f267c0461fc"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/peal-social/peal/releases/download/peal-cli-v0.1.0/peal-linux-arm64"
-      sha256 "0d6f7f8c0dabc772cbd1f8a1320e191683a41fd1deedd4f3e03921fc89546da2"
+      url "https://github.com/peal-social/peal/releases/download/peal-cli-v0.1.1/peal-linux-arm64"
+      sha256 "b106f7307b20f1f3c704c21f389a3f1cde950ed1672e25e497f60d0b59988886"
     end
     on_intel do
-      url "https://github.com/peal-social/peal/releases/download/peal-cli-v0.1.0/peal-linux-x64"
-      sha256 "c1f7adcaee6926d808f00b0faaf3c0fd303e536a01bef9d16feb2b0091428771"
+      url "https://github.com/peal-social/peal/releases/download/peal-cli-v0.1.1/peal-linux-x64"
+      sha256 "7a7d80d81aeb28675b7406b11a0b28a5303b6ad60b3ec5bdb32aeacb7c3c2af2"
     end
   end
 
