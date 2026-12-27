@@ -62,7 +62,7 @@ cat >"$work/peal.rb" <<EOF
 # Written by scripts/update.sh from the release's SHA256SUMS: do not edit.
 class Peal < Formula
   desc "Command-line interface for Peal, the social media scheduling platform"
-  homepage "https://docs.peal.social/developers/cli"
+  homepage "https://peal.social/docs/developers/cli/"
   version "$version"
   license "Apache-2.0"
 
@@ -113,7 +113,7 @@ cat >"$work/peal.json" <<EOF
 {
   "version": "$version",
   "description": "Command-line interface for Peal, the social media scheduling platform",
-  "homepage": "https://docs.peal.social/developers/cli",
+  "homepage": "https://peal.social/docs/developers/cli/",
   "license": "Apache-2.0",
   "architecture": {
     "64bit": {
