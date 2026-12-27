@@ -6,7 +6,7 @@
 
 The formula and manifest that install `peal`, the command line of [Peal](https://peal.social), with Homebrew on macOS and Linux or Scoop on Windows.
 
-**This tap installs `peal` 0.1.1, which doesn't work with the current Peal API.** You can't sign in with it or run commands against Peal Cloud. Install the current command line from npm:
+**Install the command line from npm.** This tap still holds version 0.1.1, which doesn't work with the current Peal API.
 
 ```sh
 npm install -g @peal-social/cli
@@ -28,26 +28,9 @@ peal workspace-connections get --key ws_northstar
 
 The [command line docs](https://peal.social/docs/developers/cli/) cover the rest.
 
-## Install from this tap
+## Check a version you already have
 
-```sh
-brew install peal-social/tap/peal
-```
-
-```powershell
-scoop bucket add peal https://github.com/peal-social/homebrew-tap
-scoop install peal/peal
-```
-
-| System  | Architectures | Installs with |
-| ------- | ------------- | ------------- |
-| macOS   | arm64, x64    | Homebrew      |
-| Linux   | arm64, x64    | Homebrew      |
-| Windows | x64           | Scoop         |
-
-Homebrew and Scoop check each download against the SHA-256 checksum in this repository. Homebrew also installs shell completions for bash, zsh, and fish.
-
-To check that Peal's release workflow built the executable you have, use the [GitHub CLI](https://cli.github.com):
+Homebrew and Scoop check each download against the SHA-256 checksum in this repository. To check that Peal's release workflow built the `peal` that Homebrew installed, use the [GitHub CLI](https://cli.github.com):
 
 ```sh
 gh attestation verify "$(brew --prefix)/bin/peal" --repo peal-social/peal

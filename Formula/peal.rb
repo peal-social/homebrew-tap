@@ -3,7 +3,7 @@
 # Written by scripts/update.sh from the release's SHA256SUMS: do not edit.
 class Peal < Formula
   desc "Command-line interface for Peal, the social media scheduling platform"
-  homepage "https://docs.peal.social/developers/cli"
+  homepage "https://peal.social/docs/developers/cli/"
   version "0.1.1"
   license "Apache-2.0"
 
